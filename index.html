@@ -5,7 +5,7 @@
 <script type="module">
 const $=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),K='think-duel-key',norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'')
 const get=()=>{try{return localStorage.getItem(K)}catch{return null}},put=v=>{try{localStorage.setItem(K,v)}catch{}}
-const I={"v":"my6rgj64","iv":"vxebHIw9hj+fE/EP","civ":"qfKWFCs5HIpfJoTU","check":"6yfaT9bUTN7ITKYK4IYHixSY"}
+const I={"v":"my6rrikb","iv":"3rRTnFKzV8hKPupc","civ":"7WmyWDhIdc82l8rj","check":"uyCnvQRGrqhna1usilRLdoGS"}
 async function enter(k){
  const key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(k))),'AES-GCM',false,['decrypt'])
  try{await crypto.subtle.decrypt({name:'AES-GCM',iv:un(I.civ)},key,un(I.check))}catch{return false}
